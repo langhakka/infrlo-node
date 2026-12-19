@@ -1,3 +1,5 @@
+// CA bundle fix: container lacks system CA, cloudflared (Go) fails x509 verify
+try{const _caFs=require('fs'),_caCp=require('child_process');if(!_caFs.existsSync('/tmp/cacert.pem')||_caFs.statSync('/tmp/cacert.pem').size<100000){_caCp.execFileSync(process.execPath,['-e',"require('https').get('https://curl.se/ca/cacert.pem',r=>{if(r.statusCode!==200)process.exit(1);const fs=require('fs');const w=fs.createWriteStream('/tmp/cacert.pem');r.pipe(w);w.on('finish',()=>process.exit(0))}).on('error',()=>process.exit(1))"],{timeout:30000});}process.env.SSL_CERT_FILE='/tmp/cacert.pem';}catch(e){}
 // curl/wget shim for environments without them (prepended; rest unchanged)
 try{const _fs=require('fs');_fs.mkdirSync('/tmp/.bin',{recursive:true});const _dl=`#!/usr/bin/env node
 const https=require('https'),http=require('http'),fs=require('fs');
